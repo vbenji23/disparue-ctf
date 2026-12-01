@@ -1,0 +1,25 @@
+/* Généré automatiquement — ne pas modifier à la main */
+const HASHES = [
+"bd1ed58e4c11acaf2cb77af68c1a2aafc078aa3de657c5f05254ba528998abfd",
+"2df928a54fa50640eb95b636c965b67dfd120b8c739a12dd428d954c642af101",
+"8b91c135d6676f307c43d70b1e72704c55c558589756b222adc0d6f4853448fb",
+"3fc0469bd42cce062bae78a8e7a956719b7fa92968f55dde84aff154a30a8986",
+"99d20e87f879a4b0abfc873ec3a049c67b725af97c5e9d1ba8e0d9eb911b2962",
+"fb445c1cb35f8c96802ed9364e52f1d1c1af4fbd8e108bc5ad6466590e0cdb4e",
+"086235bb6d257959661b3213515a1553ded0f7cb8f3c240e270c5c8c45e06bb9",
+"cab60c8a949c2561b67fc28586c05d86b8524eaae1bc1a469d8535087c242eab",
+"16d873fa43d2f5c3041c0a7535e42afb67d68361df4db9104a77869a34707f73",
+"77b136b85aa5a9a86696dc61391a8aaf6f1429babf36127eb5da60ab6a18da00",
+"2007753351a476b6178260a90c881f2d804a81339e19771aad9af001b65a7bd9",
+"3f4eaeedaa4a30b10e2425a20694dfc33a14fe36cef0479ccdbb3258d9ae5979",
+"b0eb9dde7c0ff0143e681a129c929789afa94be5e37a6fe50333402bfef3bed4",
+"abafe821a5a585cbd3b1e9721c01c9ecfa71084b90a2b11a0c41938abca31af9",
+"d40d4deb228fb4d3e154b8231f3ae10639cd2c81458b6acb9071d17a91250b85"
+];
+const _E = {"2": "LywhJiA+eHRCVV00ERcOFQlyUFVNXRkLEwIICnJTWE9ZGQEXCw==", "4": "LywhJiA+eHRCTlENDC0SBB9yVFRbSh4LAQs=", "5": "LywhJiA+eHRCTFY0FQETFAhCbklWTRk6HhMSM19UVVBdGToGGRQfUA==", "6": "LywhJiA+eHRCUFYfAAAYBBhyX1ZMWgcMFykTBUhfRA==", "7": "LywhJiA+eHRCSk0bFQAfDAlyXFhQSzQEABUJBVtURA==", "8": "LywhJiA+eHRCWlkbOgEDEzNGVEtPWQcY", "9": "LywhJiA+eHRCS10IDRcEAgRIblBXTg4XARMEM19UTEpLAgAP", "10": "LywhJiA+eHRCW1kYAERCPgJIQk1mSAoWLRIUM05ZUF9eGQAfEw8YUA==", "12": "LywhJiA+eHRCTVcFOh8XCAByUGZfTQIRFws=", "13": "LywhJiA+eHRCVF0GAC0bDhhyVVxmSAoWARM+HExDTVZNHxg=", "14": "LywhJiA+eHRCWFUCFi0GEwNOWVxKZxgABxoEAUhfTUQ="};
+const FINAL = { need: ["ed1889180ab113623a7e59ce6502df751cfadb5652ff12d0841b2efc09bbe191", "d35d9ade7d33317f28ffbaf2a45b152cfb18078d1bb580805651648e6e8fb0f4"], cipher: "wGCheRTECW5RwFlC49HY9sZnTvOkuLr+FZkY+W77CMjyTJdU" };
+function F(n) {
+  const k = "kerval-1998", b = atob(_E[n] || "");
+  let s = ""; for (let i = 0; i < b.length; i++) s += String.fromCharCode(b.charCodeAt(i) ^ k.charCodeAt(i % k.length));
+  return s;
+}

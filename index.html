@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Disparue — CTF OSINT</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<!--
+  Note interne de la cellule : penser à retirer ce commentaire avant mise en ligne.
+  Code d'accès au dossier : DISPARUE{bienvenue_dans_la_cellule}
+-->
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">◉</span>
+    <div>
+      <div class="brand-title">DISPARUE</div>
+      <div class="brand-sub">Cellule d'enquête numérique · Dossier n° 2611</div>
+    </div>
+  </div>
+  <nav class="tabs" id="tabs">
+    <button data-tab="dossier" class="active">📁 Dossier</button>
+    <button data-tab="navigateur">🌐 Navigateur</button>
+    <button data-tab="outils">🧰 Outils</button>
+    <button data-tab="flags">🚩 Défis</button>
+  </nav>
+  <div class="score"><span id="score">0</span> pts · <span id="count">0</span>/15</div>
+</header>
+
+<main>
+  <!-- ============ DOSSIER ============ -->
+  <section id="tab-dossier" class="tab active">
+    <div class="dossier">
+      <div class="stamp">CONFIDENTIEL</div>
+      <h1>Signalement de disparition</h1>
+      <p class="meta">Ouvert le 28/11/2026 · Priorité : haute · Enquêteur assigné : <strong>toi</strong></p>
+
+      <div class="card-person">
+        <img src="img/avatar_lea.jpg" alt="Photo de profil de Léa Marchal">
+        <div>
+          <h2>Léa MARCHAL, 24 ans</h2>
+          <ul>
+            <li>Influenceuse voyage, environ 87 000 abonnés</li>
+            <li>Pseudo principal : <code>luna.wanders</code> sur Pixagram</li>
+            <li>Domicile : Port-Sablon (fictif)</li>
+            <li>Dernière publication : <strong>14/11/2026</strong></li>
+            <li>Téléphone : éteint depuis le 14/11</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>Déclaration de la plaignante</h3>
+      <blockquote>
+        « Je suis Camille, la grande sœur de Léa. Elle ne répond plus depuis deux semaines.
+        Elle a posté une photo d'un bateau le 14 novembre et puis plus rien.
+        Elle parlait souvent de "tout couper", mais jamais aussi longtemps.
+        Je ne connais pas ses autres comptes. Elle a un ami photographe, je crois. Aidez-moi. »
+        <cite>— Camille Marchal (<code>camille.mrl</code> sur Pixagram)</cite>
+      </blockquote>
+
+      <h3>Ta mission</h3>
+      <p>Retrouver <strong>où se trouve Léa</strong> uniquement grâce aux sources ouvertes (OSINT) :
+      réseaux sociaux, métadonnées, cartes, archives du web, fuites de données publiques.</p>
+      <ul class="rules">
+        <li>Tout se passe dans l'onglet <strong>🌐 Navigateur</strong> : un mini-internet fictif (les sites finissent en <code>.fic</code>).</li>
+        <li>Les sites ne sont pas tous dans les favoris. Utilise le moteur de recherche <code>cherche.fic</code> et tape des adresses toi-même.</li>
+        <li>Le bouton <strong>&lt;/&gt; Code source</strong> du navigateur montre le HTML de chaque page.</li>
+        <li>Les images sont de vrais fichiers JPEG : tu peux les télécharger et les analyser avec <code>exiftool</code>, ou avec l'onglet <strong>🧰 Outils</strong>.</li>
+        <li>Les flags ont la forme <code>DISPARUE{...}</code>. Il y en a <strong>15</strong>. Tu les valides dans l'onglet <strong>🚩 Défis</strong>.</li>
+      </ul>
+      <p class="disclaimer">Toutes les personnes, entreprises, lieux et sites de ce CTF sont fictifs. Aucune technique de ce jeu ne doit être utilisée contre une personne réelle.</p>
+      <button class="btn primary" data-goto="navigateur">Commencer l'enquête →</button>
+    </div>
+  </section>
+
+  <!-- ============ NAVIGATEUR ============ -->
+  <section id="tab-navigateur" class="tab">
+    <div class="browser">
+      <div class="browser-bar">
+        <button id="nav-back" title="Précédent">←</button>
+        <button id="nav-fwd" title="Suivant">→</button>
+        <button id="nav-home" title="Accueil">⌂</button>
+        <form id="nav-form"><input id="nav-url" spellcheck="false" autocomplete="off"></form>
+        <button id="nav-src" class="src-btn" title="Afficher le code source">&lt;/&gt; Code source</button>
+      </div>
+      <div class="bookmarks" id="bookmarks"></div>
+      <div class="viewport">
+        <div id="page"></div>
+        <pre id="source" class="hidden"></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ OUTILS ============ -->
+  <section id="tab-outils" class="tab">
+    <div class="tools">
+      <div class="tool">
+        <h2>🔬 Lecteur EXIF</h2>
+        <p>Lit les métadonnées d'une photo : appareil, date, coordonnées GPS, commentaires…</p>
+        <div class="row">
+          <select id="exif-select"></select>
+          <button class="btn" id="exif-run">Analyser</button>
+        </div>
+        <div class="row"><label class="file">ou importer un fichier : <input type="file" id="exif-file" accept="image/jpeg"></label></div>
+        <div id="exif-out" class="out"></div>
+      </div>
+
+      <div class="tool">
+        <h2>🖼️ Recherche d'image inversée</h2>
+        <p>Cherche où une image apparaît ailleurs sur le web, même recadrée.</p>
+        <div class="row">
+          <select id="rev-select"></select>
+          <button class="btn" id="rev-run">Rechercher</button>
+        </div>
+        <div id="rev-out" class="out"></div>
+      </div>
+
+      <div class="tool">
+        <h2>🔤 Décodeur</h2>
+        <p>Base64, ROT13, hexadécimal, URL.</p>
+        <textarea id="dec-in" rows="3" placeholder="Colle un texte ici…"></textarea>
+        <div class="row">
+          <button class="btn" data-dec="b64">Base64 → texte</button>
+          <button class="btn" data-dec="rot13">ROT13</button>
+          <button class="btn" data-dec="hex">Hex → texte</button>
+          <button class="btn" data-dec="url">URL decode</button>
+        </div>
+        <div id="dec-out" class="out mono"></div>
+      </div>
+
+      <div class="tool">
+        <h2>▦ Lecteur de QR code</h2>
+        <p>Importe une image contenant un QR code. Tu peux aussi le scanner avec ton téléphone directement sur l'écran.</p>
+        <div class="row"><label class="file">Image : <input type="file" id="qr-file" accept="image/*"></label></div>
+        <div id="qr-out" class="out"></div>
+      </div>
+
+      <p class="tip">Les menus déroulants ne listent que les images que tu as <strong>déjà vues</strong> dans le navigateur.</p>
+    </div>
+  </section>
+
+  <!-- ============ DEFIS ============ -->
+  <section id="tab-flags" class="tab">
+    <div class="flags-head">
+      <form id="flag-form" class="flag-form">
+        <input id="flag-input" placeholder="DISPARUE{...}" spellcheck="false" autocomplete="off">
+        <button class="btn primary">Valider le flag</button>
+      </form>
+      <div id="flag-msg" class="flag-msg"></div>
+      <div class="progress"><div id="progress-bar"></div></div>
+    </div>
+    <div id="challenges" class="challenges"></div>
+
+    <div class="final" id="final">
+      <h2>🗺️ Question finale : où est Léa ?</h2>
+      <p>Quand tu penses savoir, donne le <strong>nom du lieu exact</strong> (le bâtiment) <strong>et l'endroit</strong> où il se trouve.</p>
+      <form id="final-form" class="flag-form">
+        <input id="final-input" placeholder="Ex. : la cabane du pêcheur, île de ..." autocomplete="off">
+        <button class="btn primary">Clore le dossier</button>
+      </form>
+      <div id="final-msg" class="flag-msg"></div>
+    </div>
+    <button class="btn ghost" id="reset">Réinitialiser ma progression</button>
+  </section>
+</main>
+
+<div id="toast" class="toast"></div>
+<script src="js/secrets.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
